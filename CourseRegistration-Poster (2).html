@@ -1,0 +1,553 @@
+<html lang="en"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Course Registration &amp; Management System – Poster</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800;900&amp;family=Montserrat:wght@400;700;900&amp;family=Nunito:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+/* ── TOOLBAR ── */
+body { margin:0; background:#e8eaf0; font-family:'Poppins',sans-serif; }
+.toolbar {
+  position:fixed; top:0; left:0; right:0; z-index:9999;
+  background:#1e293b; color:#fff; padding:10px 20px;
+  display:flex; align-items:center; gap:14px; flex-wrap:wrap;
+  box-shadow:0 2px 12px rgba(0,0,0,0.3); font-size:13px;
+}
+.toolbar strong { font-size:15px; color:#93c5fd; margin-right:6px; }
+.toolbar label { color:#94a3b8; font-size:11px; }
+.toolbar input[type=color] { width:32px; height:28px; border:none; border-radius:5px; cursor:pointer; padding:1px; background:transparent; }
+.toolbar select { background:#334155; color:#fff; border:1px solid #475569; border-radius:6px; padding:4px 8px; font-size:12px; }
+.toolbar button {
+  background:linear-gradient(135deg,#1a56db,#7c3aed);
+  color:#fff; border:none; border-radius:7px;
+  padding:6px 14px; font-weight:700; font-size:12px; cursor:pointer; white-space:nowrap;
+}
+.toolbar button:hover { opacity:0.85; }
+.toolbar .sep { width:1px; height:30px; background:#334155; }
+.edit-hint { position:fixed; bottom:14px; right:14px; background:#1e293b; color:#94a3b8; font-size:11px; padding:8px 14px; border-radius:8px; z-index:9999; pointer-events:none; }
+
+/* ── POSTER ── */
+.poster-wrap { margin:70px auto 40px; width:794px; display:flex; justify-content:center; }
+.poster { width:794px; min-height:1123px; background:#fff; position:relative; overflow:hidden; box-shadow:0 20px 80px rgba(0,0,0,0.25); font-family:'Poppins',sans-serif; font-size:13px; }
+
+/* ── HEADER ── */
+.poster-header {
+  background:linear-gradient(135deg,#1a56db 0%,#5b21b6 50%,#1a56db 100%);
+  padding:20px 30px 16px; position:relative; overflow:hidden;
+}
+.poster-header::before { content:''; position:absolute; top:-40px; right:-40px; width:200px; height:200px; background:rgba(255,255,255,0.06); border-radius:50%; }
+.poster-header::after  { content:''; position:absolute; bottom:-30px; left:30%; width:120px; height:120px; background:rgba(255,255,255,0.05); border-radius:50%; }
+.header-top { display:flex; align-items:center; justify-content:space-between; margin-bottom:12px; }
+.college-badge { display:flex; align-items:center; gap:10px; }
+.college-name { color:#fff; line-height:1.3; }
+.college-name .big   { font-size:13px; font-weight:700; font-family:'Montserrat',sans-serif; letter-spacing:1px; }
+.college-name .small { font-size:9px; letter-spacing:2px; opacity:0.75; text-transform:uppercase; }
+.header-badges { display:flex; gap:7px; flex-direction:column; align-items:flex-end; }
+.hbadge { background:rgba(255,255,255,0.14); border:1px solid rgba(255,255,255,0.28); color:#fff; border-radius:20px; padding:3px 12px; font-size:9.5px; font-weight:600; letter-spacing:1px; }
+.poster-title { text-align:center; position:relative; z-index:2; margin-top:2px; }
+.poster-title h1 { font-family:'Montserrat',sans-serif; font-size:28px; font-weight:900; color:#fff; margin:0; line-height:1.15; text-shadow:0 3px 15px rgba(0,0,0,0.3); letter-spacing:1px; }
+.poster-title h1 em { color:#bfdbfe; font-style:normal; }
+.subtitle-band { display:inline-flex; align-items:center; gap:10px; background:rgba(255,255,255,0.13); border:1px solid rgba(255,255,255,0.28); border-radius:30px; padding:5px 18px; margin-top:7px; font-size:10px; color:rgba(255,255,255,0.88); letter-spacing:1.5px; text-transform:uppercase; }
+.dot-sep { width:4px; height:4px; background:rgba(255,255,255,0.5); border-radius:50%; }
+
+/* ── CAT BAR ── */
+.cat-bar { background:linear-gradient(90deg,#1e3a8a,#3730a3,#5b21b6,#6d28d9); padding:0; display:flex; }
+.cat-item { flex:1; display:flex; flex-direction:column; align-items:center; gap:3px; padding:10px 6px; border-right:1px solid rgba(255,255,255,0.12); }
+.cat-item:last-child { border-right:none; }
+.cat-icon  { font-size:22px; }
+.cat-label { font-size:9px; font-weight:700; color:#fff; letter-spacing:1px; text-transform:uppercase; }
+
+/* ── BODY ── */
+.poster-body { padding:18px 24px; }
+.row2  { display:grid; grid-template-columns:1fr 1fr;               gap:14px; margin-bottom:14px; }
+.row3  { display:grid; grid-template-columns:1fr 1fr 1fr;           gap:12px; margin-bottom:14px; }
+.row4  { display:grid; grid-template-columns:1fr 1fr 1fr 1fr;       gap:11px; margin-bottom:14px; }
+
+/* ── SECTION CARD ── */
+.section-card { border-radius:12px; overflow:hidden; box-shadow:0 4px 16px rgba(0,0,0,0.08); }
+.section-head { padding:9px 14px; display:flex; align-items:center; gap:8px; }
+.section-head .s-icon { font-size:17px; }
+.section-head h2 { font-size:12px; font-weight:800; color:#fff; margin:0; letter-spacing:0.3px; font-family:'Nunito',sans-serif; }
+.section-body { background:#fff; padding:12px 14px; }
+
+/* ── ABSTRACT ── */
+.abstract-head { background:linear-gradient(135deg,#1a56db,#1d4ed8); }
+.abstract-body p { font-size:10.8px; color:#374151; line-height:1.65; margin:0; }
+.abstract-body p+p { margin-top:7px; }
+.abstract-body strong { color:#1d4ed8; }
+
+/* ── OBJECTIVE ── */
+.objective-head { background:linear-gradient(135deg,#5b21b6,#7c3aed); }
+.objective-list { list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:6px; }
+.objective-list li { display:flex; align-items:flex-start; gap:8px; font-size:10.8px; color:#374151; line-height:1.5; }
+.obj-dot { width:18px; height:18px; background:linear-gradient(135deg,#5b21b6,#7c3aed); border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:9px; color:#fff; font-weight:900; flex-shrink:0; margin-top:1px; }
+
+/* ── PAGE CARDS ── */
+.page-card { border-radius:12px; overflow:hidden; box-shadow:0 4px 16px rgba(0,0,0,0.09); }
+.page-head { padding:9px 12px; display:flex; align-items:center; gap:8px; color:#fff; }
+.page-head .pg-icon { font-size:20px; }
+.page-head-text .pg-title  { font-family:'Montserrat',sans-serif; font-size:13px; font-weight:900; line-height:1.1; }
+.page-head-text .pg-sub    { font-size:8px; opacity:0.8; font-weight:500; }
+.page-head-text .pg-method { font-size:7.5px; opacity:0.65; font-family:monospace; margin-top:1px; }
+.page-body { background:#fff; padding:9px 12px; }
+.page-body p { font-size:9.5px; color:#374151; line-height:1.6; margin-bottom:5px; }
+.co-badge-sm { display:inline-block; border-radius:20px; font-size:8px; font-weight:700; padding:2px 8px; letter-spacing:0.5px; }
+
+.pg-home     .page-head { background:linear-gradient(135deg,#1a56db,#2563eb); } .pg-home .co-badge-sm     { background:#dbeafe; color:#1e40af; }
+.pg-saved    .page-head { background:linear-gradient(135deg,#0f766e,#0891b2); } .pg-saved .co-badge-sm    { background:#cffafe; color:#0e7490; }
+.pg-search   .page-head { background:linear-gradient(135deg,#b45309,#d97706); } .pg-search .co-badge-sm   { background:#fef3c7; color:#92400e; }
+.pg-enroll   .page-head { background:linear-gradient(135deg,#166534,#16a34a); } .pg-enroll .co-badge-sm   { background:#dcfce7; color:#166534; }
+.pg-sort     .page-head { background:linear-gradient(135deg,#991b1b,#dc2626); } .pg-sort .co-badge-sm     { background:#fee2e2; color:#991b1b; }
+.pg-history  .page-head { background:linear-gradient(135deg,#5b21b6,#7c3aed); } .pg-history .co-badge-sm  { background:#ede9fe; color:#5b21b6; }
+
+/* ── ARCH ── */
+.arch-head { background:linear-gradient(135deg,#0f766e,#0891b2); }
+.arch-body { background:linear-gradient(135deg,#eff6ff,#e0e7ff); padding:12px 14px; }
+.arch-diagram { display:flex; align-items:center; justify-content:space-between; gap:5px; }
+.arch-box { display:flex; flex-direction:column; align-items:center; gap:4px; flex:1; }
+.arch-icon-wrap { width:42px; height:42px; border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:20px; box-shadow:0 3px 10px rgba(0,0,0,0.1); }
+.arch-label { font-size:8px; font-weight:700; color:#1e3a8a; text-align:center; letter-spacing:0.5px; text-transform:uppercase; line-height:1.3; }
+.arch-arrow { font-size:18px; color:#3b82f6; flex-shrink:0; }
+
+/* ── DS BAND ── */
+.ds-band { background:linear-gradient(135deg,#1e293b,#0f172a); border-radius:14px; padding:16px 22px; margin-bottom:14px; display:flex; align-items:center; justify-content:space-between; position:relative; overflow:hidden; }
+.ds-band::before { content:'🎓'; position:absolute; font-size:90px; right:150px; top:-15px; opacity:0.05; }
+.ds-left .label { font-size:9px; letter-spacing:3px; text-transform:uppercase; color:#64748b; margin-bottom:4px; }
+.ds-left .big-title { font-family:'Montserrat',sans-serif; font-size:20px; font-weight:900; color:#fff; line-height:1; }
+.ds-left .big-title em { color:#93c5fd; font-style:normal; }
+.ds-left .sub-note { font-size:9.5px; color:#64748b; margin-top:4px; }
+.ds-chips { display:flex; flex-direction:column; gap:7px; }
+.ds-chip-row { display:flex; gap:7px; }
+.ds-chip { background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.14); border-radius:8px; padding:5px 10px; text-align:center; }
+.ds-chip .dc-val { font-family:'Montserrat',sans-serif; font-size:14px; font-weight:900; color:#93c5fd; }
+.ds-chip .dc-label { font-size:8px; color:#94a3b8; letter-spacing:0.5px; text-transform:uppercase; }
+
+/* ── CO-WISE ── */
+.co-impl-head { background:linear-gradient(135deg,#5b21b6,#4f46e5); }
+.co-grid { display:grid; grid-template-columns:1fr 1fr; gap:9px; padding:12px 14px; background:#fff; }
+.co-item { background:#fff; border-radius:8px; padding:9px 11px; border-left:3px solid; box-shadow:0 2px 8px rgba(0,0,0,0.05); }
+.co-item .co-title { font-size:9.5px; font-weight:800; letter-spacing:0.5px; text-transform:uppercase; margin-bottom:5px; }
+.co-item .co-points { list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:3px; }
+.co-item .co-points li { font-size:9.5px; color:#4b5563; display:flex; align-items:flex-start; gap:5px; line-height:1.45; }
+.co-item .co-points li::before { content:'✓'; font-weight:900; font-size:9px; flex-shrink:0; margin-top:1px; }
+.co1 { border-color:#d97706; } .co1 .co-title { color:#92400e; } .co1 .co-points li::before { color:#d97706; }
+.co2 { border-color:#2563eb; } .co2 .co-title { color:#1e40af; } .co2 .co-points li::before { color:#2563eb; }
+.co3 { border-color:#dc2626; } .co3 .co-title { color:#991b1b; } .co3 .co-points li::before { color:#dc2626; }
+.co4 { border-color:#0891b2; } .co4 .co-title { color:#0e7490; } .co4 .co-points li::before { color:#0891b2; }
+.co5 { border-color:#16a34a; } .co5 .co-title { color:#166534; } .co5 .co-points li::before { color:#16a34a; }
+.co6 { border-color:#7c3aed; } .co6 .co-title { color:#5b21b6; } .co6 .co-points li::before { color:#7c3aed; }
+
+/* ── TECH ── */
+.tech-head { background:linear-gradient(135deg,#0f766e,#0891b2); }
+.tech-chips { display:flex; flex-wrap:wrap; gap:7px; padding:12px 14px; background:linear-gradient(135deg,#eff6ff,#ede9fe); }
+.tech-chip { padding:4px 12px; border-radius:20px; font-size:10px; font-weight:700; letter-spacing:0.5px; border:1.5px solid; }
+
+/* ── CONCLUSION ── */
+.conclusion-card { border-radius:12px; overflow:hidden; box-shadow:0 4px 16px rgba(0,0,0,0.1); margin-bottom:14px; }
+.conclusion-head { background:linear-gradient(135deg,#d97706,#b45309); }
+.conclusion-body { background:linear-gradient(135deg,#fffbeb,#fef3c7); padding:13px 14px; display:flex; gap:14px; align-items:flex-start; }
+.conclusion-text { flex:1; font-size:10.8px; color:#374151; line-height:1.65; }
+.conclusion-text strong { color:#b45309; }
+.future-bullets { list-style:none; padding:0; margin:8px 0 0; display:flex; flex-direction:column; gap:4px; }
+.future-bullets li { font-size:10.5px; color:#374151; display:flex; align-items:flex-start; gap:6px; }
+.future-bullets li::before { content:"→"; color:#d97706; font-weight:900; flex-shrink:0; }
+.conclusion-stats { display:flex; flex-direction:column; gap:7px; min-width:120px; }
+.cstat { background:#fff; border-radius:10px; padding:7px 11px; text-align:center; box-shadow:0 2px 8px rgba(0,0,0,0.07); }
+.cstat .cv { font-family:'Montserrat',sans-serif; font-size:18px; font-weight:900; background:linear-gradient(135deg,#1a56db,#7c3aed); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+.cstat .cl { font-size:8.5px; color:#6b7280; letter-spacing:1px; text-transform:uppercase; }
+
+/* ── FOOTER ── */
+.poster-footer { background:linear-gradient(135deg,#1e3a8a,#3730a3); padding:12px 24px; display:flex; justify-content:space-between; align-items:center; }
+.footer-left { display:flex; align-items:center; gap:9px; flex-wrap:wrap; }
+.footer-tag { display:flex; align-items:center; gap:5px; background:rgba(255,255,255,0.1); border:1px solid rgba(255,255,255,0.18); border-radius:20px; padding:4px 12px; font-size:9.5px; color:rgba(255,255,255,0.8); font-weight:600; }
+.footer-right { text-align:right; }
+.student-name { font-family:'Montserrat',sans-serif; font-size:15px; font-weight:900; color:#fff; }
+.student-meta  { font-size:9px; color:#93c5fd; letter-spacing:1px; text-transform:uppercase; }
+
+/* ── PRINT ── */
+@media print {
+  .toolbar,.edit-hint { display:none !important; }
+  body { background:#fff; margin:0; }
+  .poster-wrap { margin:0; width:100%; }
+  .poster { width:297mm; min-height:420mm; box-shadow:none; margin:0; }
+  @page { size:A3 portrait; margin:0; }
+}
+[contenteditable]:hover { outline:2px dashed rgba(99,102,241,0.45); border-radius:3px; cursor:text; }
+[contenteditable]:focus  { outline:2px solid #6366f1; border-radius:3px; background:rgba(99,102,241,0.04); }
+</style>
+</head>
+<body>
+
+<!-- ── TOOLBAR ── -->
+<div class="toolbar">
+  <strong>✏️ Course Reg. Poster Editor</strong>
+  <div class="sep"></div>
+  <label>Header C1</label><input type="color" id="cH1" value="#1a56db" oninput="updateGrad()">
+  <label>C2</label><input type="color" id="cH2" value="#5b21b6" oninput="updateGrad()">
+  <label>C3</label><input type="color" id="cH3" value="#1a56db" oninput="updateGrad()">
+  <div class="sep"></div>
+  <label>Font</label>
+  <select onchange="document.querySelector('.poster').style.fontFamily=this.value">
+    <option value="'Poppins',sans-serif">Poppins</option>
+    <option value="'Nunito',sans-serif">Nunito</option>
+    <option value="'Montserrat',sans-serif">Montserrat</option>
+    <option value="Georgia,serif">Georgia</option>
+  </select>
+  <div class="sep"></div>
+  <button onclick="window.print()">🖨️ Print A3</button>
+  <button onclick="saveAsHTML()">💾 Save HTML</button>
+  <button onclick="toggleEdit()" id="editBtn" style="background: linear-gradient(135deg, rgb(26, 86, 219), rgb(124, 58, 237));">🔓 Enable Edit</button>
+</div>
+
+<div class="edit-hint">💡 Click "Enable Edit" → then click any text to edit it</div>
+
+<!-- ── POSTER ── -->
+<div class="poster-wrap">
+<div class="poster" id="mainPoster">
+
+  <!-- HEADER -->
+  <div class="poster-header" id="posterHeader">
+    <div class="header-top">
+      <div class="college-badge">
+        <img src="data:image/png;base64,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" alt="KLH University" style="height:56px;background:#fff;border-radius:8px;padding:4px;box-shadow:0 3px 10px rgba(0,0,0,0.25);">
+        <div class="college-name">
+          <div class="big" contenteditable="false">KL Deemed to be University</div>
+          <div class="small" contenteditable="false">Hyderabad — Bachupally Campus</div>
+          <div class="small" contenteditable="false" style="margin-top:2px;">Dept. of Computer Science &amp; Engineering</div>
+        </div>
+      </div>
+      <div class="header-badges">
+        <div class="hbadge" contenteditable="false">PROJECT BASED LEARNING</div>
+        <div class="hbadge" contenteditable="false">Data Structures · 2025</div>
+      </div>
+    </div>
+    <div class="poster-title">
+      <h1 contenteditable="false">🎓 Course <em>Registration</em> &amp; Management System</h1>
+      <div class="subtitle-band">
+        <span contenteditable="false">📋 Register</span><div class="dot-sep"></div>
+        <span contenteditable="false">🔍 Search</span><div class="dot-sep"></div>
+        <span contenteditable="false">📥 Enroll</span><div class="dot-sep"></div>
+        <span contenteditable="false">📊 Sort</span><div class="dot-sep"></div>
+        <span contenteditable="false">📜 History</span><div class="dot-sep"></div>
+        <span contenteditable="false">Java · Data Structures · Algorithms</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- CAT BAR -->
+  <div class="cat-bar" id="catBar">
+    <div class="cat-item"><div class="cat-icon">📋</div><div class="cat-label">Register</div></div>
+    <div class="cat-item"><div class="cat-icon">🔍</div><div class="cat-label">Search</div></div>
+    <div class="cat-item"><div class="cat-icon">📥</div><div class="cat-label">Enroll</div></div>
+    <div class="cat-item"><div class="cat-icon">📊</div><div class="cat-label">Sort</div></div>
+    <div class="cat-item"><div class="cat-icon">📜</div><div class="cat-label">History</div></div>
+    <div class="cat-item"><div class="cat-icon">🗂️</div><div class="cat-label">HashMap</div></div>
+    <div class="cat-item"><div class="cat-icon">🔗</div><div class="cat-label">LinkedList</div></div>
+  </div>
+
+  <!-- BODY -->
+  <div class="poster-body">
+
+    <!-- ROW 1: Abstract + Objectives -->
+    <div class="row2">
+      <div class="section-card">
+        <div class="section-head abstract-head"><span class="s-icon">📋</span><h2 contenteditable="false">Abstract</h2></div>
+        <div class="section-body abstract-body">
+          <p contenteditable="false">The <strong>Course Registration &amp; Management System</strong> is a Java console-based application that enables students to register, search, enroll, sort, and view their course history efficiently. It leverages core data structures — <strong>ArrayList, LinkedList, HashMap, Stack, PriorityQueue</strong> — and classical algorithms including <strong>Binary Search</strong> and <strong>Merge Sort</strong> to deliver a fast, scalable academic management experience.</p>
+          <p contenteditable="false">The system provides six navigation pages driven by a <strong>while-loop switch-case</strong>: Course Registration (Home), View All Courses (Saved), Search Course (Binary Search), Enroll/Drop (Stack), Sort Courses (Merge Sort), and Enrollment History (LinkedList). Aligned with <strong>CO1–CO6</strong>.</p>
+        </div>
+      </div>
+      <div class="section-card">
+        <div class="section-head objective-head"><span class="s-icon">🎯</span><h2 contenteditable="false">Objectives</h2></div>
+        <div class="section-body">
+          <ul class="objective-list">
+            <li><div class="obj-dot">1</div><span contenteditable="false">Register new courses with Course ID, Name, Credits, and Faculty details</span></li>
+            <li><div class="obj-dot">2</div><span contenteditable="false">Search courses efficiently using Binary Search — O(log n) lookup</span></li>
+            <li><div class="obj-dot">3</div><span contenteditable="false">Enroll and drop courses using Stack-based undo mechanism</span></li>
+            <li><div class="obj-dot">4</div><span contenteditable="false">Sort all courses by credits or name using Merge Sort — O(n log n)</span></li>
+            <li><div class="obj-dot">5</div><span contenteditable="false">Maintain enrollment history using LinkedList for sequential access</span></li>
+            <li><div class="obj-dot">6</div><span contenteditable="false">Use HashMap for O(1) course lookup by Course ID in the registry</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- ROW 2: Six Navigation Page Cards -->
+    <div class="row3">
+
+      <div class="page-card pg-home">
+        <div class="page-head"><div class="pg-icon">📋</div><div class="page-head-text"><div class="pg-title" contenteditable="false">HOME</div><div class="pg-sub" contenteditable="false">Course Registration</div><div class="pg-method">registerCourse()</div></div></div>
+        <div class="page-body">
+          <p contenteditable="false">Scanner collects <strong>Course ID</strong>, <strong>Course Name</strong>, <strong>Credits</strong>, <strong>Faculty</strong>. Creates <code style="background:#dbeafe;border-radius:3px;padding:1px 4px;font-size:8.5px;">Course</code> ADT, stores in <strong>ArrayList</strong> and indexes in <strong>HashMap</strong> for O(1) lookup.</p>
+          <span class="co-badge-sm">CO2 &amp; CO5</span>
+        </div>
+      </div>
+
+      <div class="page-card pg-saved">
+        <div class="page-head"><div class="pg-icon">📚</div><div class="page-head-text"><div class="pg-title" contenteditable="false">VIEW ALL</div><div class="pg-sub" contenteditable="false">Course Catalogue</div><div class="pg-method">viewAllCourses()</div></div></div>
+        <div class="page-body">
+          <p contenteditable="false">Traverses <strong>ArrayList&lt;Course&gt;</strong> using <code style="background:#cffafe;border-radius:3px;padding:1px 4px;font-size:8.5px;">forEach</code> lambda. Displays ID, Name, Credits, Faculty in tabular format. Empty-list guard with "No courses registered."</p>
+          <span class="co-badge-sm">CO2 &amp; CO6</span>
+        </div>
+      </div>
+
+      <div class="page-card pg-search">
+        <div class="page-head"><div class="pg-icon">🔍</div><div class="page-head-text"><div class="pg-title" contenteditable="false">SEARCH</div><div class="pg-sub" contenteditable="false">Binary Search</div><div class="pg-method">searchCourse()</div></div></div>
+        <div class="page-body">
+          <p contenteditable="false">Sorts list first, then applies <strong>Binary Search</strong> by Course ID — O(log n). Also supports <strong>HashMap O(1)</strong> direct lookup by ID key. Displays full course details on match.</p>
+          <span class="co-badge-sm">CO1 &amp; CO4</span>
+        </div>
+      </div>
+
+      <div class="page-card pg-enroll">
+        <div class="page-head"><div class="pg-icon">📥</div><div class="page-head-text"><div class="pg-title" contenteditable="false">ENROLL</div><div class="pg-sub" contenteditable="false">Enroll / Drop</div><div class="pg-method">enrollCourse()</div></div></div>
+        <div class="page-body">
+          <p contenteditable="false">Uses <strong>Stack&lt;Course&gt;</strong> for enrollment. <code style="background:#dcfce7;border-radius:3px;padding:1px 4px;font-size:8.5px;">push()</code> to enroll, <code style="background:#dcfce7;border-radius:3px;padding:1px 4px;font-size:8.5px;">pop()</code> to drop last enrolled. LIFO behaviour models undo/redo enrollment.</p>
+          <span class="co-badge-sm">CO3 &amp; CO5</span>
+        </div>
+      </div>
+
+      <div class="page-card pg-sort">
+        <div class="page-head"><div class="pg-icon">📊</div><div class="page-head-text"><div class="pg-title" contenteditable="false">SORT</div><div class="pg-sub" contenteditable="false">Merge Sort</div><div class="pg-method">sortCourses()</div></div></div>
+        <div class="page-body">
+          <p contenteditable="false">Implements <strong>Merge Sort</strong> on course list by credits or alphabetically — O(n log n). Displays sorted catalogue. Compares Merge Sort vs Bubble Sort for stability and efficiency.</p>
+          <span class="co-badge-sm">CO1 &amp; CO5</span>
+        </div>
+      </div>
+
+      <div class="page-card pg-history">
+        <div class="page-head"><div class="pg-icon">📜</div><div class="page-head-text"><div class="pg-title" contenteditable="false">HISTORY</div><div class="pg-sub" contenteditable="false">Enrollment History</div><div class="pg-method">viewHistory()</div></div></div>
+        <div class="page-body">
+          <p contenteditable="false">Maintains a <strong>LinkedList&lt;String&gt;</strong> log of all enrollment/drop events with timestamps. Sequential traversal using <code style="background:#ede9fe;border-radius:3px;padding:1px 4px;font-size:8.5px;">iterator()</code>. Acts as audit trail.</p>
+          <span class="co-badge-sm">CO2 &amp; CO6</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ARCH + FEATURES row -->
+    <div class="row2">
+      <div class="section-card">
+        <div class="section-head arch-head"><span class="s-icon">🏗️</span><h2 contenteditable="false">System Architecture</h2></div>
+        <div class="arch-body">
+          <div class="arch-diagram">
+            <div class="arch-box">
+              <div class="arch-icon-wrap" style="background:linear-gradient(135deg,#dbeafe,#bfdbfe);">🎓</div>
+              <div class="arch-label" contenteditable="false">Main()<br>switch-case</div>
+            </div>
+            <div class="arch-arrow">→</div>
+            <div class="arch-box">
+              <div class="arch-icon-wrap" style="background:linear-gradient(135deg,#fef3c7,#fde68a);">📋🔍</div>
+              <div class="arch-label" contenteditable="false">Register &amp;<br>Search</div>
+            </div>
+            <div class="arch-arrow">⇄</div>
+            <div class="arch-box">
+              <div class="arch-icon-wrap" style="background:linear-gradient(135deg,#dcfce7,#bbf7d0);">📥📊</div>
+              <div class="arch-label" contenteditable="false">Enroll &amp;<br>Sort</div>
+            </div>
+            <div class="arch-arrow">→</div>
+            <div class="arch-box">
+              <div class="arch-icon-wrap" style="background:linear-gradient(135deg,#ede9fe,#ddd6fe);">🗂️🔗</div>
+              <div class="arch-label" contenteditable="false">HashMap &amp;<br>LinkedList</div>
+            </div>
+          </div>
+          <div style="margin-top:10px;display:flex;gap:7px;flex-wrap:wrap;">
+            <span style="background:#dbeafe;color:#1e40af;border:1px solid #93c5fd;border-radius:20px;font-size:8.5px;font-weight:700;padding:2px 8px;">ArrayList&lt;Course&gt;</span>
+            <span style="background:#cffafe;color:#0e7490;border:1px solid #67e8f9;border-radius:20px;font-size:8.5px;font-weight:700;padding:2px 8px;">HashMap&lt;String,Course&gt;</span>
+            <span style="background:#dcfce7;color:#166534;border:1px solid #86efac;border-radius:20px;font-size:8.5px;font-weight:700;padding:2px 8px;">Stack&lt;Course&gt;</span>
+            <span style="background:#ede9fe;color:#5b21b6;border:1px solid #c4b5fd;border-radius:20px;font-size:8.5px;font-weight:700;padding:2px 8px;">LinkedList&lt;String&gt;</span>
+            <span style="background:#fef3c7;color:#92400e;border:1px solid #fde68a;border-radius:20px;font-size:8.5px;font-weight:700;padding:2px 8px;">MergeSort O(n log n)</span>
+            <span style="background:#fee2e2;color:#991b1b;border:1px solid #fca5a5;border-radius:20px;font-size:8.5px;font-weight:700;padding:2px 8px;">BinarySearch O(log n)</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-card">
+        <div class="section-head" style="background:linear-gradient(135deg,#be185d,#9d174d);"><span class="s-icon">⚡</span><h2 contenteditable="false">Key Features</h2></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px 14px;background:#fff;">
+          <div style="display:flex;align-items:center;gap:7px;font-size:10.5px;color:#374151;"><div style="width:6px;height:6px;background:linear-gradient(135deg,#1a56db,#5b21b6);border-radius:50%;flex-shrink:0;"></div><span contenteditable="false">Course Registration (ADT)</span></div>
+          <div style="display:flex;align-items:center;gap:7px;font-size:10.5px;color:#374151;"><div style="width:6px;height:6px;background:linear-gradient(135deg,#1a56db,#5b21b6);border-radius:50%;flex-shrink:0;"></div><span contenteditable="false">Binary Search O(log n)</span></div>
+          <div style="display:flex;align-items:center;gap:7px;font-size:10.5px;color:#374151;"><div style="width:6px;height:6px;background:linear-gradient(135deg,#1a56db,#5b21b6);border-radius:50%;flex-shrink:0;"></div><span contenteditable="false">Merge Sort O(n log n)</span></div>
+          <div style="display:flex;align-items:center;gap:7px;font-size:10.5px;color:#374151;"><div style="width:6px;height:6px;background:linear-gradient(135deg,#1a56db,#5b21b6);border-radius:50%;flex-shrink:0;"></div><span contenteditable="false">Stack-based Enroll/Drop</span></div>
+          <div style="display:flex;align-items:center;gap:7px;font-size:10.5px;color:#374151;"><div style="width:6px;height:6px;background:linear-gradient(135deg,#1a56db,#5b21b6);border-radius:50%;flex-shrink:0;"></div><span contenteditable="false">HashMap O(1) Lookup</span></div>
+          <div style="display:flex;align-items:center;gap:7px;font-size:10.5px;color:#374151;"><div style="width:6px;height:6px;background:linear-gradient(135deg,#1a56db,#5b21b6);border-radius:50%;flex-shrink:0;"></div><span contenteditable="false">LinkedList Audit Trail</span></div>
+          <div style="display:flex;align-items:center;gap:7px;font-size:10.5px;color:#374151;"><div style="width:6px;height:6px;background:linear-gradient(135deg,#1a56db,#5b21b6);border-radius:50%;flex-shrink:0;"></div><span contenteditable="false">Undo Drop via LIFO Stack</span></div>
+          <div style="display:flex;align-items:center;gap:7px;font-size:10.5px;color:#374151;"><div style="width:6px;height:6px;background:linear-gradient(135deg,#1a56db,#5b21b6);border-radius:50%;flex-shrink:0;"></div><span contenteditable="false">Timestamp-based History Log</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DS BAND -->
+    <div class="ds-band">
+      <div class="ds-left">
+        <div class="label">Core Data Structures &amp; Complexity</div>
+        <div class="big-title">Algorithmic <em>Efficiency</em></div>
+        <div class="sub-note" contenteditable="false">Java · ArrayList · HashMap · Stack · LinkedList · MergeSort · BinarySearch</div>
+      </div>
+      <div class="ds-chips">
+        <div class="ds-chip-row">
+          <div class="ds-chip"><div class="dc-val">O(1)</div><div class="dc-label">HashMap get()</div></div>
+          <div class="ds-chip"><div class="dc-val">O(log n)</div><div class="dc-label">Binary Search</div></div>
+          <div class="ds-chip"><div class="dc-val">O(n log n)</div><div class="dc-label">Merge Sort</div></div>
+        </div>
+        <div class="ds-chip-row">
+          <div class="ds-chip"><div class="dc-val">O(1)</div><div class="dc-label">Stack push/pop</div></div>
+          <div class="ds-chip"><div class="dc-val">6</div><div class="dc-label">Nav Pages</div></div>
+          <div class="ds-chip"><div class="dc-val">CO1–CO6</div><div class="dc-label">All COs Met</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CO-WISE -->
+    <div class="section-card" style="margin-bottom:14px;">
+      <div class="section-head co-impl-head"><span class="s-icon">⚡</span><h2 contenteditable="false">CO-Wise Implementation (CO1 — CO6)</h2></div>
+      <div class="co-grid">
+
+        <div class="co-item co1">
+          <div class="co-title" contenteditable="false">CO1 · Searching &amp; Sorting — Binary Search + Merge Sort</div>
+          <ul class="co-points">
+            <li contenteditable="false">Analyzes Big-O: Binary Search O(log n) vs Linear Search O(n) for course lookup</li>
+            <li contenteditable="false"><code style="font-size:8.5px;background:#fef3c7;padding:1px 3px;border-radius:3px;">searchCourse()</code> sorts ArrayList first, applies binary search by Course ID</li>
+            <li contenteditable="false"><code style="font-size:8.5px;background:#fef3c7;padding:1px 3px;border-radius:3px;">mergeSort()</code> implements divide-and-conquer — stable, O(n log n) guaranteed</li>
+            <li contenteditable="false">Justifies Merge Sort over Bubble Sort for large course catalogues in real systems</li>
+          </ul>
+        </div>
+
+        <div class="co-item co2">
+          <div class="co-title" contenteditable="false">CO2 · ADTs using Arrays &amp; LinkedList — Course &amp; History</div>
+          <ul class="co-points">
+            <li contenteditable="false"><strong>Course</strong> ADT: fields courseId, courseName (String), credits (int), faculty (String)</li>
+            <li contenteditable="false"><code style="font-size:8.5px;background:#dbeafe;padding:1px 3px;border-radius:3px;">toString()</code> overridden for formatted display: "ID | Name | Credits | Faculty"</li>
+            <li contenteditable="false"><strong>LinkedList&lt;String&gt;</strong> for enrollment history — insert O(1), sequential traversal</li>
+            <li contenteditable="false">Demonstrates singly-linked traversal pattern with <code style="font-size:8.5px;background:#dbeafe;padding:1px 3px;border-radius:3px;">iterator()</code> loop</li>
+          </ul>
+        </div>
+
+        <div class="co-item co3">
+          <div class="co-title" contenteditable="false">CO3 · Stack &amp; Queue — Enroll/Drop Page</div>
+          <ul class="co-points">
+            <li contenteditable="false"><strong>Stack&lt;Course&gt;</strong> models enrollment: <code style="font-size:8.5px;background:#fee2e2;padding:1px 3px;border-radius:3px;">push()</code> to enroll, <code style="font-size:8.5px;background:#fee2e2;padding:1px 3px;border-radius:3px;">pop()</code> to drop last</li>
+            <li contenteditable="false">LIFO property models undo-last-action for student course management workflow</li>
+            <li contenteditable="false"><code style="font-size:8.5px;background:#fee2e2;padding:1px 3px;border-radius:3px;">peek()</code> previews top enrollment without removal — O(1) access</li>
+            <li contenteditable="false">Compares Stack vs Queue: Stack chosen for reversible enrollment operations</li>
+          </ul>
+        </div>
+
+        <div class="co-item co4">
+          <div class="co-title" contenteditable="false">CO4 · HashMap — O(1) Course Registry Lookup</div>
+          <ul class="co-points">
+            <li contenteditable="false">Global <code style="font-size:8.5px;background:#cffafe;padding:1px 3px;border-radius:3px;">Map&lt;String,Course&gt; courseRegistry = new HashMap&lt;&gt;()</code></li>
+            <li contenteditable="false">Course ID as key → Course object as value; O(1) average retrieval via hash function</li>
+            <li contenteditable="false"><code style="font-size:8.5px;background:#cffafe;padding:1px 3px;border-radius:3px;">containsKey()</code> used in <code style="font-size:8.5px;background:#cffafe;padding:1px 3px;border-radius:3px;">searchCourse()</code> for O(1) duplicate detection on register</li>
+            <li contenteditable="false">Leverages Java Collections Map interface — scalable, O(1) for 1000s of courses</li>
+          </ul>
+        </div>
+
+        <div class="co-item co5">
+          <div class="co-title" contenteditable="false">CO5 · Practical Application — Full Course Lifecycle</div>
+          <ul class="co-points">
+            <li contenteditable="false">End-to-end application: register → search → enroll → sort → view history</li>
+            <li contenteditable="false">Evaluates ArrayList vs LinkedList: ArrayList chosen for random-access course display</li>
+            <li contenteditable="false">Stack chosen over Deque for simple enroll/drop: O(1) push &amp; pop with LIFO semantics</li>
+            <li contenteditable="false">Real-world scenario: prevents duplicate Course IDs via HashMap <code style="font-size:8.5px;background:#dcfce7;padding:1px 3px;border-radius:3px;">containsKey()</code></li>
+          </ul>
+        </div>
+
+        <div class="co-item co6">
+          <div class="co-title" contenteditable="false">CO6 · Program Development — Full Java System</div>
+          <ul class="co-points">
+            <li contenteditable="false">Develops modular Java program: while(true) loop, switch-case navigation, Scanner I/O</li>
+            <li contenteditable="false">Integrates 5 data structures: ArrayList, HashMap, Stack, LinkedList, PriorityQueue</li>
+            <li contenteditable="false"><code style="font-size:8.5px;background:#ede9fe;padding:1px 3px;border-radius:3px;">forEach(System.out::println)</code> method reference for course catalogue display</li>
+            <li contenteditable="false">Timestamp logging in LinkedList history: <code style="font-size:8.5px;background:#ede9fe;padding:1px 3px;border-radius:3px;">SimpleDateFormat("HH:mm:ss")</code> per event</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- TECH STACK -->
+    <div class="section-card" style="margin-bottom:14px;">
+      <div class="section-head tech-head"><span class="s-icon">💻</span><h2 contenteditable="false">Technology Stack</h2></div>
+      <div class="tech-chips">
+        <span class="tech-chip" style="border-color:#1a56db;color:#1e40af;background:#eff6ff;" contenteditable="false">Java SE</span>
+        <span class="tech-chip" style="border-color:#16a34a;color:#15803d;background:#f0fdf4;" contenteditable="false">ArrayList</span>
+        <span class="tech-chip" style="border-color:#0891b2;color:#0e7490;background:#ecfeff;" contenteditable="false">HashMap</span>
+        <span class="tech-chip" style="border-color:#dc2626;color:#991b1b;background:#fef2f2;" contenteditable="false">Stack (LIFO)</span>
+        <span class="tech-chip" style="border-color:#7c3aed;color:#5b21b6;background:#faf5ff;" contenteditable="false">LinkedList</span>
+        <span class="tech-chip" style="border-color:#d97706;color:#92400e;background:#fffbeb;" contenteditable="false">Merge Sort O(n log n)</span>
+        <span class="tech-chip" style="border-color:#059669;color:#047857;background:#f0fdf4;" contenteditable="false">Binary Search O(log n)</span>
+        <span class="tech-chip" style="border-color:#be185d;color:#9d174d;background:#fdf2f8;" contenteditable="false">OOP &amp; ADTs</span>
+        <span class="tech-chip" style="border-color:#2563eb;color:#1e40af;background:#eff6ff;" contenteditable="false">Java Collections</span>
+        <span class="tech-chip" style="border-color:#0f766e;color:#115e59;background:#f0fdfa;" contenteditable="false">Scanner I/O</span>
+        <span class="tech-chip" style="border-color:#5b21b6;color:#4c1d95;background:#faf5ff;" contenteditable="false">Lambda &amp; Method Ref</span>
+        <span class="tech-chip" style="border-color:#92400e;color:#78350f;background:#fff7ed;" contenteditable="false">SimpleDateFormat</span>
+      </div>
+    </div>
+
+    <!-- CONCLUSION -->
+    <div class="conclusion-card">
+      <div class="section-head conclusion-head"><span class="s-icon">🏁</span><h2 contenteditable="false">Conclusion &amp; Future Scope</h2></div>
+      <div class="conclusion-body">
+        <div class="conclusion-text">
+          <p contenteditable="false">The Course Registration &amp; Management System demonstrates that combining <strong>ArrayList, HashMap, Stack, and LinkedList</strong> with <strong>Merge Sort and Binary Search</strong> enables a highly efficient, real-world academic platform. The modular six-page architecture ensures clean separation of concerns and seamless extensibility for future academic use-cases.</p>
+          <ul class="future-bullets">
+            <li contenteditable="false">JavaFX GUI with course calendar view and real-time credit calculator</li>
+            <li contenteditable="false">Database integration (MySQL) for persistent student and course records</li>
+            <li contenteditable="false">Graph-based prerequisite checker using Directed Acyclic Graph (DAG)</li>
+            <li contenteditable="false">Online portal with REST API, student login, and automated timetable generation</li>
+          </ul>
+        </div>
+        <div class="conclusion-stats">
+          <div class="cstat"><div class="cv" contenteditable="false">6</div><div class="cl">COs Covered</div></div>
+          <div class="cstat"><div class="cv" contenteditable="false">6</div><div class="cl">Nav Pages</div></div>
+          <div class="cstat"><div class="cv" contenteditable="false">5</div><div class="cl">DS Types</div></div>
+          <div class="cstat"><div class="cv" contenteditable="false">O(1)</div><div class="cl">Hash Lookup</div></div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /poster-body -->
+
+  <!-- FOOTER -->
+  <div class="poster-footer" id="posterFooter">
+    <div class="footer-left">
+      <div class="footer-tag">🎓 Java Data Structures</div>
+      <div class="footer-tag">⚡ Efficient Algorithms</div>
+      <div class="footer-tag">🏛️ Academic Management</div>
+    </div>
+    <div class="footer-right">
+      <div class="student-name" contenteditable="false">Name: Keerthana&nbsp;</div>
+      <div class="student-meta" contenteditable="false">Roll No: 2520030168 · Cluster: 1</div>
+    </div>
+  </div>
+
+</div><!-- /poster -->
+</div><!-- /poster-wrap -->
+
+<script>
+let editMode = false;
+function toggleEdit() {
+  editMode = !editMode;
+  document.querySelectorAll("[contenteditable]").forEach(el => el.contentEditable = editMode ? "true" : "false");
+  const btn = document.getElementById("editBtn");
+  btn.textContent = editMode ? "🔒 Lock Editing" : "🔓 Enable Edit";
+  btn.style.background = editMode ? "linear-gradient(135deg,#059669,#10b981)" : "linear-gradient(135deg,#1a56db,#7c3aed)";
+}
+function updateGrad() {
+  const c1 = document.getElementById("cH1").value;
+  const c2 = document.getElementById("cH2").value;
+  const c3 = document.getElementById("cH3").value;
+  document.getElementById("posterHeader").style.background = `linear-gradient(135deg,${c1} 0%,${c2} 50%,${c3} 100%)`;
+  document.getElementById("catBar").style.background = `linear-gradient(90deg,${c1},${c2},${c3})`;
+  document.getElementById("posterFooter").style.background = `linear-gradient(135deg,${c1},${c2})`;
+}
+function saveAsHTML() {
+  const blob = new Blob([document.documentElement.outerHTML], { type: "text/html" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "CourseRegistration-Poster.html";
+  a.click();
+}
+</script>
+
+</body></html>
